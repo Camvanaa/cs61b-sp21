@@ -636,9 +636,6 @@ public class Repository {
         }
     }
 
-    // ==========================================
-    // 初始化方法：检查错误，找祖先 (原 getResult 重构)
-    // ==========================================
     private static MergeContext setupMerge(String branchName) {
         StagingArea index = StagingArea.load();
         if (!index.isEmpty()) {
@@ -664,11 +661,9 @@ public class Repository {
 
         hasUntracked(targetCommit);
 
-        // BFS 找 Split Point
         Set<String> currentAncestorIds = getAncestorIds(currentCommit);
         Commit splitCommit = getSpCommit(targetCommit, currentAncestorIds);
 
-        // Fast-forward 检查
         if (splitCommit.getId().equals(targetCommitId)) {
             System.out.println("Given branch is an ancestor of the current branch.");
             return null;
